@@ -1,0 +1,49 @@
+#include <SoftwareSerial.h>
+
+SoftwareSerial mySerial(10, 11);
+
+// Button pins
+int M = 2;
+int L = 3;
+int R = 4;
+int S = 5;
+
+void setup()
+{
+  pinMode(M, INPUT_PULLUP);
+  pinMode(L, INPUT_PULLUP);
+  pinMode(R, INPUT_PULLUP);
+  pinMode(S, INPUT_PULLUP);
+
+  mySerial.begin(9600);
+}
+
+void loop()
+{
+  int btnM = digitalRead(M);
+  int btnL = digitalRead(L);
+  int btnR = digitalRead(R);
+  int btnS = digitalRead(S);
+
+  if (btnS == LOW)
+  {
+    mySerial.write('S');
+  }
+
+  else if (btnM == LOW)
+  {
+    mySerial.write('M');
+  }
+
+  else if (btnL == LOW)
+  {
+    mySerial.write('L');
+  }
+
+  else if (btnR == LOW)
+  {
+    mySerial.write('R');
+  }
+
+  delay(100);
+}
